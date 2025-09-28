@@ -1,0 +1,66 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+
+### Create hotel
+POST http://localhost:7076/api/v1/hotel
+Content-Type: application/json
+
+{
+"name": "Solbad",
+  "address": "Slyngevej 18",
+
+  "rooms":[
+    {
+      "number": "101",
+      "price": 120.0
+    },
+    {
+      "number": "102",
+      "price": 150.0
+    }
+
+  ]
+
+}
+
+
+### GET alle hotels
+GET http://localhost:7076/api/v1/hotel/
+
+
+### GET hotel by id
+GET http://localhost:7076/api/v1/hotel/1
+
+
+### Update hotel by id
+PUT http://localhost:7076/api/v1/hotel/1
+Content-Type: application/json
+
+{
+  "name": "Regnbad",
+  "address": "Plantagevej 29",
+
+  "rooms":[
+
+  ]
+
+}
+
+### Delete hotel by id
+DELETE http://localhost:7076/api/v1/hotel/1
+
+
+### Get rooms for hotel by hotel id
+GET http://localhost:7076/api/v1/hotel/1/rooms
+
+
+### Add room to hotel by hotel id
+POST http://localhost:7076/api/v1/rooms/hotel/1/room
+
+
+### Delete room from hotel with hotelId and roomId
+DELETE http://localhost:7076/api/v1/rooms/hotel/2/rooms/1
+
+
