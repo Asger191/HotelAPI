@@ -47,14 +47,14 @@ public class Main {
             ctx.status(500).result("Internal Server Error");
         });
 
-        /*
+
         app.error(HttpStatus.INTERNAL_SERVER_ERROR, ctx -> {
             logger.error("Bummer: {}", ctx.status());
             Map<String, String> msg = Map.of("error", "Internal Server Error, dude!", "status", String.valueOf(ctx.status()));
             throw new InternalServerErrorResponse("Off limits!", msg);
         });
 
-         */
+
 
     }
 }

@@ -1,6 +1,7 @@
 package app.mapper;
 
 import app.dtos.RoomDTO;
+import app.entities.Hotel;
 import app.entities.Room;
 
 public class RoomMapper {
@@ -12,19 +13,19 @@ public class RoomMapper {
         roomDTO.setId(room.getId());
         roomDTO.setNumber(room.getNumber());
         roomDTO.setPrice(room.getPrice());
-        roomDTO.setHotelId(room.getHotel() != null ? room.getHotel().getId() : room.getHotelId());
+        roomDTO.setHotelId(room.getHotel().getId());
 
         return roomDTO;
     }
 
-    public static Room toEntity(RoomDTO roomDTO){
+    public static Room toEntity(RoomDTO roomDTO, Hotel hotel){
 
         Room room = new Room();
 
         room.setId(roomDTO.getId());
         room.setNumber(roomDTO.getNumber());
         room.setPrice(roomDTO.getPrice());
-        room.setHotelId(roomDTO.getHotelId());
+        room.setHotel(hotel);
 
         return room;
     }

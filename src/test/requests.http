@@ -3,6 +3,7 @@ GET https://examples.http-client.intellij.net/get
     ?generated-in=IntelliJ IDEA
 
 
+
 ### Create hotel
 POST http://localhost:7076/api/v1/hotel
 Content-Type: application/json
@@ -10,7 +11,6 @@ Content-Type: application/json
 {
 "name": "Solbad",
   "address": "Slyngevej 18",
-
   "rooms":[
     {
       "number": "101",
@@ -22,7 +22,6 @@ Content-Type: application/json
     }
 
   ]
-
 }
 
 
@@ -58,9 +57,14 @@ GET http://localhost:7076/api/v1/hotel/1/rooms
 
 ### Add room to hotel by hotel id
 POST http://localhost:7076/api/v1/rooms/hotel/1/room
+Content-Type: application/json
 
+{
+  "number": "109F",
+          "price": "99.0"
+}
 
 ### Delete room from hotel with hotelId and roomId
-DELETE http://localhost:7076/api/v1/rooms/hotel/2/rooms/1
+DELETE http://localhost:7076/api/v1/rooms/hotel/1/room/1
 
 

@@ -23,7 +23,6 @@ public class HotelController {
     private final EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
     private final HotelDAO dao = new HotelDAO(emf);
 
-    // GET /hotel
     public void getAllHotels(Context ctx) {
         List<HotelDTO> hotels = dao.getAll()
                 .stream()
@@ -32,29 +31,26 @@ public class HotelController {
         ctx.status(HttpStatus.OK).json(hotels);
     }
 
-    // GET /hotel/{id}
     public void getById(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         Hotel hotel = dao.getById(id);
         if (hotel != null) {
             ctx.status(200);
             ctx.json(HotelMapper.toDTO(hotel));
-            logger.info("Fetched poem with id: " + id);
+            logger.info("Fetched hotel with id: " + id);
         } else {
             ctx.status(HttpStatus.NOT_FOUND);
-            ctx.result("Poem not found");
-            logger.warn("Poem with id " + id + " not found");
+            ctx.result("Hotel not found");
+            logger.warn("Hotel with id " + id + " not found");
         }
     }
 
-    // POST /hotel
     public void createHotel(Context ctx) {
         HotelDTO dto = ctx.bodyAsClass(HotelDTO.class);
         Hotel created = dao.create(HotelMapper.toEntity(dto));
         ctx.status(HttpStatus.CREATED).json(HotelMapper.toDTO(created));
     }
 
-    // PUT /hotel/{id}
     public void updateHotel(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         HotelDTO dto = ctx.bodyAsClass(HotelDTO.class);
@@ -69,7 +65,6 @@ public class HotelController {
         ctx.status(HttpStatus.OK).json(HotelMapper.toDTO(updated));
     }
 
-    // DELETE /hotel/{id}
     public void deleteHotel(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         boolean deleted = dao.delete(id);
@@ -80,7 +75,6 @@ public class HotelController {
         }
     }
 
-    // GET /hotel/{id}/rooms
     public void getRoomsForHotel(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         Hotel hotel = dao.getById(id);

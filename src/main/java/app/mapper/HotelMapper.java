@@ -31,10 +31,10 @@ public class HotelMapper {
         if(hotelDTO.getRooms() != null){
             hotel.setRooms(hotelDTO.getRooms()
                     .stream()
-                    .map(roomDTO -> RoomMapper.toEntity(roomDTO))
+                    .map(roomDTO -> RoomMapper.toEntity(roomDTO, hotel))
                     .toList());
 
-            hotel.getRooms().forEach(r -> r.setHotelId(hotel.getId()));
+            hotel.getRooms().forEach(r -> r.setHotel(hotel));
         }
         return hotel;
     }

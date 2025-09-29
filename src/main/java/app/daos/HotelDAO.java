@@ -77,8 +77,7 @@ public class HotelDAO implements IDAO<Hotel, Integer>{
             em.getTransaction().begin();
             Hotel managedHotel = em.find(Hotel.class, hotel.getId());
 
-            room.setHotelId(managedHotel.getId());
-
+            room.setHotel(managedHotel);
             managedHotel.getRooms().add(room);
 
             em.persist(room);

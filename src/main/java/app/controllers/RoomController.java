@@ -17,21 +17,20 @@ public class RoomController {
     private final HotelDAO hotelDAO = new HotelDAO(emf);
     private final RoomDAO roomDAO = new RoomDAO(emf);
 
-    // POST /hotel/{id}/rooms
     public void addRoomToHotel(Context ctx) {
         int hotelId = Integer.parseInt(ctx.pathParam("id"));
         RoomDTO dto = ctx.bodyAsClass(RoomDTO.class);
+
         Hotel hotel = hotelDAO.getById(hotelId);
         if (hotel == null) {
             ctx.status(HttpStatus.NOT_FOUND).result("Hotel not found");
             return;
         }
-        Room room = RoomMapper.toEntity(dto);
+        Room room = RoomMapper.toEntity(dto, hotel);
         hotelDAO.addRoom(hotel, room);
         ctx.status(HttpStatus.CREATED).json(RoomMapper.toDto(room));
     }
 
-    // DELETE /hotel/{hotelId}/rooms/{roomId}
     public void removeRoomFromHotel(Context ctx) {
         int hotelId = Integer.parseInt(ctx.pathParam("hotelId"));
         int roomId = Integer.parseInt(ctx.pathParam("roomId"));
