@@ -1,0 +1,24 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### POST create user
+POST localhost:7076/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "user_demo",
+  "password": "demo123"
+}
+
+### POST login
+POST localhost:7076/api/v1/auth/login
+Content-Type:  application/json
+
+{
+  "username": "user_demo",
+  "password": "demo123"
+}
+###
+GET localhost:7076/api/v1/protected/user_demo
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJcIlRob21hcyBIYXJ0bWFublwiIiwic3ViIjoidXNlcl9kZW1vIiwiZXhwIjoxNzU5NTkyNTExLCJyb2xlcyI6InVzZXIiLCJ1c2VybmFtZSI6InVzZXJfZGVtbyJ9.16-ug3MMRdUtj5MYNodBUd6t1Ho6G9WWajOwSfkMH74

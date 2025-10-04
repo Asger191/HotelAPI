@@ -27,7 +27,7 @@ class HotelDAOTest {
     static void startUp(){
 
         emf = HibernateConfig.getEntityManagerFactoryForTest();
-        app = ApplicationConfig.startServer(7076);
+        //app = ApplicationConfig.startServer(7076);
         hotelDAO = new HotelDAO(emf);
         RestAssured.baseURI = "http://localhost:7076/api/v1";
     }
